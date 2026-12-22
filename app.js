@@ -19,8 +19,42 @@
         sections.forEach((s) => observer.observe(s));
     }
 
-    // 2. Interactive Module & Screenshot Showcase Tabs
+    // 2. Interactive 3-Module & 12-Screen Showcase Switcher
     const modules = {
+        sequence: {
+            storeUrl: 'https://apps.odoo.com/apps/modules/19.0/alloy_mrp_sequence_board',
+            storeLabel: 'View Daily Sequence Board on Odoo Apps',
+            screens: [
+                {
+                    tab: 'Sequence Board',
+                    src: 'assets/seq_screenshot_board.png',
+                    alt: 'Daily Sequence Board in Odoo 19 showing Work Center lanes, capacity bars, and changeover pills',
+                    title: 'Daily Sequence Board',
+                    desc: 'Horizontal Work Center lanes read directly from your database with live shift capacity bars, colour-coded changeover family cards, drag-and-drop and touch reordering, pin locking, and setup minutes shown between every adjacent job.',
+                },
+                {
+                    tab: 'Auto-Optimised',
+                    src: 'assets/seq_screenshot_optimised.png',
+                    alt: 'Auto-optimised Work Center sequence showing saved changeover minutes notification',
+                    title: 'One-Click Changeover Optimisation',
+                    desc: 'Pin urgent Manufacturing Orders in position and click Optimise on any Work Center lane. The scheduler groups matching families around your locked slots and reports exact changeover minutes saved.',
+                },
+                {
+                    tab: 'Changeover Rules',
+                    src: 'assets/seq_screenshot_rules.png',
+                    alt: 'Configurable Changeover Matrix Rules list view in Odoo 19',
+                    title: 'Changeover Matrix Rules',
+                    desc: 'Configure asymmetric setup times between product families globally or for a specific Work Center, with heavy-changeover highlights and multi-company scoping.',
+                },
+                {
+                    tab: 'Dispatch Sheet',
+                    src: 'assets/seq_screenshot_dispatch.png',
+                    alt: 'Printable Daily Dispatch Sheet PDF with sequence numbers and changeover gap rows',
+                    title: 'Printable Daily Dispatch Sheet',
+                    desc: 'Print clean QWeb PDF schedules grouped by Work Center with exact execution order, changeover instructions between jobs, pin badges, estimated run times, and sign-off checkboxes.',
+                },
+            ],
+        },
         defect: {
             storeUrl: 'https://apps.odoo.com/apps/modules/19.0/alloy_mrp_defect_log',
             storeLabel: 'View MRP Defect & Rework Log on Odoo Apps',
@@ -91,7 +125,7 @@
         },
     };
 
-    let activeModule = 'defect';
+    let activeModule = 'sequence';
     let activeScreen = 0;
 
     const moduleBtns = Array.from(document.querySelectorAll('.alloy-module-btn'));
@@ -142,7 +176,7 @@
         });
     });
 
-    // 3. Install Method Switcher (plain English steps, no monospace box)
+    // 3. Install Method Switcher
     const installMethods = {
         store: {
             steps: [
@@ -164,7 +198,7 @@
             steps: [
                 'Place the module directory in your mounted addons path (Docker or bare-metal Linux).',
                 'Install it on your target database from the Apps menu or during your standard deployment command.',
-                'Adjust Defect Categories or Short-Run Reasons under Manufacturing Configuration to match your floor.',
+                'Adjust Changeover Rules, Defect Categories, or Short-Run Reasons under Manufacturing Configuration.',
             ],
             note: 'Zero external Python libraries, zero third-party JavaScript packages, and zero overrides of core Manufacturing methods.',
         },

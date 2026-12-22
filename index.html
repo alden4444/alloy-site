@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Alloy | Focused Manufacturing Apps for Odoo 19</title>
-    <meta name="description" content="Standalone Odoo 19 Community and Enterprise manufacturing modules: shopfloor actual yield reconciliation, defect and rework logging, linked scrap orders, and printable NCR tickets."/>
+    <meta name="description" content="Standalone Odoo 19 Community and Enterprise manufacturing modules: daily sequence board with changeover rules, shopfloor defect and rework logging, and actual yield reconciliation."/>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%231C2326'/%3E%3Ccircle cx='12' cy='12' r='7.5' stroke='%23F4F2EC' stroke-width='1.8'/%3E%3Cpath d='M12 12l4-3.2' stroke='%23B88352' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -85,22 +85,22 @@
                         <li class="alloy-step">
                             <span class="alloy-circle">1</span>
                             <div>
-                                <p class="alloy-step-title">Record actual yield without losing the plan</p>
-                                <p class="alloy-step-desc">Touch-ready yield terminal, one-tap short-run close or backorder split, and permanent Planned vs Actual variance reporting.</p>
+                                <p class="alloy-step-title">Sequence lines to cut changeover downtime</p>
+                                <p class="alloy-step-desc">Drag-and-drop Work Center lanes with changeover matrix rules, shift load bars, pinned jobs, and printable dispatch sheets.</p>
                             </div>
                         </li>
                         <li class="alloy-step">
                             <span class="alloy-circle">2</span>
                             <div>
                                 <p class="alloy-step-title">Log defects, rework, and scrap in three taps</p>
-                                <p class="alloy-step-desc">Capture shopfloor non-conformances with tablet camera photos, one-click Odoo Scrap Orders, triage workflows, and printable NCR PDFs.</p>
+                                <p class="alloy-step-desc">Tablet camera photo capture, one-click native Odoo Scrap Orders, triage queue, and printable NCR PDF reports.</p>
                             </div>
                         </li>
                         <li class="alloy-step">
                             <span class="alloy-circle">3</span>
                             <div>
-                                <p class="alloy-step-title">Run on Odoo 19 Community and Enterprise</p>
-                                <p class="alloy-step-desc">Standalone modules built purely on core Manufacturing and Inventory, tested automatically on clean Odoo 19 databases.</p>
+                                <p class="alloy-step-title">Record actual yield without losing the plan</p>
+                                <p class="alloy-step-desc">Touch-ready yield terminal, one-tap short-run close or backorder split, and permanent Planned vs Actual variance reporting.</p>
                             </div>
                         </li>
                     </ol>
@@ -114,44 +114,48 @@
                 </div>
 
                 <!-- Module Switcher -->
-                <div class="alloy-module-bar" role="tablist" aria-label="Alloy Odoo 19 modules">
-                    <button type="button" class="alloy-module-btn" role="tab" aria-selected="true" data-module="defect">
+                <div class="alloy-module-bar alloy-module-bar--three" role="tablist" aria-label="Alloy Odoo 19 modules">
+                    <button type="button" class="alloy-module-btn" role="tab" aria-selected="true" data-module="sequence">
+                        <span class="alloy-module-name">Daily Sequence Board</span>
+                        <span class="alloy-module-meta">$99 · Drag-and-drop lanes, changeover rules</span>
+                    </button>
+                    <button type="button" class="alloy-module-btn" role="tab" aria-selected="false" data-module="defect">
                         <span class="alloy-module-name">MRP Defect &amp; Rework Log</span>
                         <span class="alloy-module-meta">$89 · NCRs, photo evidence, linked scrap</span>
                     </button>
                     <button type="button" class="alloy-module-btn" role="tab" aria-selected="false" data-module="yield">
                         <span class="alloy-module-name">MRP Actual Yield</span>
-                        <span class="alloy-module-meta">$69 · Yield terminal, short-run split, variance</span>
+                        <span class="alloy-module-meta">$69 · Yield terminal, short-run split</span>
                     </button>
                 </div>
 
                 <div id="alloy-screen-tabs" class="alloy-tabs" role="tablist" aria-label="Module screens">
-                    <button type="button" class="alloy-tab" role="tab" aria-selected="true" data-view="0">Defect Console</button>
-                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="1">Triage Queue</button>
-                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="2">MO Defect Card</button>
-                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="3">Pareto Report</button>
+                    <button type="button" class="alloy-tab" role="tab" aria-selected="true" data-view="0">Sequence Board</button>
+                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="1">Auto-Optimised</button>
+                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="2">Changeover Rules</button>
+                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="3">Dispatch Sheet</button>
                 </div>
 
                 <div class="alloy-stage">
                     <div class="alloy-stage-frame">
                         <img
                             id="alloy-stage-img"
-                            src="assets/defect_screenshot_console.png"
-                            alt="Shop Floor Defects console in Odoo 19 showing shift quality totals, workcenter filters, and scrap linking"
+                            src="assets/seq_screenshot_board.png"
+                            alt="Daily Sequence Board in Odoo 19 showing Work Center lanes, capacity bars, and changeover pills"
                         />
                     </div>
                 </div>
 
                 <div class="alloy-stage-caption">
                     <div>
-                        <h3 id="alloy-stage-title">Shop Floor Defect Console</h3>
-                        <a id="alloy-stage-link" href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_defect_log" class="alloy-ghost-link" style="margin-top: 8px;">
-                            <span>View MRP Defect &amp; Rework Log on Odoo Apps</span>
+                        <h3 id="alloy-stage-title">Daily Sequence Board</h3>
+                        <a id="alloy-stage-link" href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_sequence_board" class="alloy-ghost-link" style="margin-top: 8px;">
+                            <span>View Daily Sequence Board on Odoo Apps</span>
                             <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                     <p id="alloy-stage-desc">
-                        Live shift quality metrics, dynamic Work Center filters read directly from your database, one-tap defect categories with default severity and disposition, tablet camera capture, and an optional immediate Odoo Scrap Order switch.
+                        Horizontal Work Center lanes read directly from your database with live shift capacity bars, colour-coded changeover family cards, drag-and-drop and touch reordering, pin locking, and setup minutes shown between every adjacent job.
                     </p>
                 </div>
             </section>
@@ -166,40 +170,40 @@
                     <div class="alloy-compare-col alloy-compare-col--before">
                         <div class="alloy-compare-head">Standard Odoo Manufacturing</div>
                         <div class="alloy-compare-row">
-                            <span class="alloy-compare-label">Short-run close</span>
-                            <span class="alloy-compare-text">Multi-step backorder popups interrupt partial completions and overwrite original planned yield.</span>
+                            <span class="alloy-compare-label">Daily line scheduling</span>
+                            <span class="alloy-compare-text">No drag-and-drop Work Center sequencing board or changeover time matrix on Community.</span>
                         </div>
                         <div class="alloy-compare-row">
                             <span class="alloy-compare-label">Defect logging</span>
                             <span class="alloy-compare-text">No structured non-conformance capture, photo evidence, or printable NCR tickets without Enterprise Quality.</span>
                         </div>
                         <div class="alloy-compare-row">
-                            <span class="alloy-compare-label">Scrap linking</span>
-                            <span class="alloy-compare-text">Operators leave the Manufacturing Order to create separate inventory scrap moves manually.</span>
+                            <span class="alloy-compare-label">Short-run close</span>
+                            <span class="alloy-compare-text">Multi-step backorder popups interrupt partial completions and overwrite original planned yield.</span>
                         </div>
                         <div class="alloy-compare-row">
                             <span class="alloy-compare-label">Root-cause analysis</span>
-                            <span class="alloy-compare-text">No configurable shortage reasons, Pareto defect charts, or reason-level shift summaries.</span>
+                            <span class="alloy-compare-text">No configurable shortage reasons, Pareto defect charts, or printable changeover dispatch sheets.</span>
                         </div>
                     </div>
 
                     <div class="alloy-compare-col alloy-compare-col--alloy">
-                        <div class="alloy-compare-head">Alloy Odoo 19 Modules</div>
+                        <div class="alloy-compare-head">Alloy Odoo 19 Suite</div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Daily line scheduling</span>
+                            <span class="alloy-compare-text">Drag-and-drop Work Center lanes with changeover rules, pin locks, one-click Auto-Optimise, and PDF dispatch sheets.</span>
+                        </div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Defect logging</span>
+                            <span class="alloy-compare-text">Three-tap defect console, inline MO card, triage queue, camera photos, linked Scrap Orders, and NCR PDFs.</span>
+                        </div>
                         <div class="alloy-compare-row">
                             <span class="alloy-compare-label">Short-run close</span>
                             <span class="alloy-compare-text">One-tap Close Short or Split Backorder with permanent Planned vs Actual snapshots and chatter audit notes.</span>
                         </div>
                         <div class="alloy-compare-row">
-                            <span class="alloy-compare-label">Defect logging</span>
-                            <span class="alloy-compare-text">Three-tap defect console, inline MO card, triage queue, tablet camera photos, and printable NCR PDF reports.</span>
-                        </div>
-                        <div class="alloy-compare-row">
-                            <span class="alloy-compare-label">Scrap linking</span>
-                            <span class="alloy-compare-text">Generate and validate native Odoo Scrap Orders straight from the defect log with Lot and Serial safety checks.</span>
-                        </div>
-                        <div class="alloy-compare-row">
                             <span class="alloy-compare-label">Root-cause analysis</span>
-                            <span class="alloy-compare-text">Multi-company shortage reasons and defect categories feeding dedicated Pivot tables and Pareto bar charts.</span>
+                            <span class="alloy-compare-text">Multi-company shortage reasons, defect categories, and changeover groups feeding native Pivot and Graph views.</span>
                         </div>
                     </div>
                 </div>
@@ -246,7 +250,25 @@
                     <h2 class="alloy-heading" style="margin: 0;">One-time license, no per-seat fees</h2>
                 </div>
 
-                <div class="alloy-pricing-cards">
+                <div class="alloy-pricing-cards alloy-pricing-cards--three">
+                    <article class="alloy-pricing-card">
+                        <div class="alloy-pricing-card-head">
+                            <h3 class="alloy-pricing-name">Daily Sequence Board</h3>
+                            <span class="alloy-status-tag alloy-status-tag--live">Odoo 19</span>
+                        </div>
+                        <div class="alloy-price-figure">$99</div>
+                        <p class="alloy-price-sub">One-time per Odoo major version, OPL-1</p>
+                        <p class="alloy-pricing-desc">
+                            Drag-and-drop Work Center lanes, configurable changeover matrix, pin locking, one-click Auto-Optimise, and printable daily dispatch sheets.
+                        </p>
+                        <div class="alloy-pricing-actions">
+                            <a href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_sequence_board" class="alloy-pill">
+                                <span>Get Sequence Board</span>
+                                <span class="alloy-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
                     <article class="alloy-pricing-card">
                         <div class="alloy-pricing-card-head">
                             <h3 class="alloy-pricing-name">MRP Defect &amp; Rework Log</h3>
@@ -259,7 +281,7 @@
                         </p>
                         <div class="alloy-pricing-actions">
                             <a href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_defect_log" class="alloy-pill">
-                                <span>Get Defect &amp; Rework Log</span>
+                                <span>Get Defect Log</span>
                                 <span class="alloy-arrow" aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
@@ -277,7 +299,7 @@
                         </p>
                         <div class="alloy-pricing-actions">
                             <a href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_yield" class="alloy-pill">
-                                <span>Get MRP Actual Yield</span>
+                                <span>Get Actual Yield</span>
                                 <span class="alloy-arrow" aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
@@ -287,34 +309,10 @@
                 <ul class="alloy-spec-list alloy-spec-list--wide">
                     <li><span>Supported editions</span><span>Odoo 19 Community and Enterprise</span></li>
                     <li><span>Dependencies</span><span>Core Manufacturing, Inventory, and Discuss only</span></li>
-                    <li><span>Standalone or together</span><span>Zero cross-module dependency, clean side-by-side coexistence</span></li>
-                    <li><span>Verified workflows</span><span>Strict BoMs, Work Orders, decimal units, Lots and Serials, native Scrap Orders, QWeb PDFs</span></li>
+                    <li><span>Standalone or together</span><span>Zero cross-module dependency, verified side-by-side in automated tests</span></li>
+                    <li><span>Verified workflows</span><span>Strict BoMs, Work Orders, decimal units, Lots/Serials, Scrap Orders, Changeover Matrix, QWeb PDFs</span></li>
                     <li><span>Translations and support</span><span>Standard translation templates included, 1-business-day email support</span></li>
                 </ul>
-
-                <div class="alloy-roadmap" aria-label="Alloy Manufacturing Addons">
-                    <div class="alloy-roadmap-row">
-                        <div>
-                            <div class="alloy-roadmap-name">MRP Defect &amp; Rework Log</div>
-                            <div class="alloy-roadmap-desc">Shopfloor defect console, photo evidence, linked scrap orders, and printable NCR PDFs</div>
-                        </div>
-                        <span class="alloy-status-tag alloy-status-tag--live">Available · $89</span>
-                    </div>
-                    <div class="alloy-roadmap-row">
-                        <div>
-                            <div class="alloy-roadmap-name">MRP Actual Yield</div>
-                            <div class="alloy-roadmap-desc">Shopfloor yield terminal, one-tap short-run reconciliation, and variance reporting</div>
-                        </div>
-                        <span class="alloy-status-tag alloy-status-tag--live">Available · $69</span>
-                    </div>
-                    <div class="alloy-roadmap-row">
-                        <div>
-                            <div class="alloy-roadmap-name">Daily Sequence Board</div>
-                            <div class="alloy-roadmap-desc">Drag-and-drop workcenter scheduling with configurable changeover rules</div>
-                        </div>
-                        <span class="alloy-status-tag">Coming next</span>
-                    </div>
-                </div>
             </section>
 
             <!-- FAQ -->
@@ -330,7 +328,7 @@
                     <div class="alloy-faq-list">
                         <div class="alloy-faq-item" data-open="true">
                             <button type="button" class="alloy-faq-q" aria-expanded="true">
-                                <span>Do these modules require Odoo Enterprise or Enterprise Quality?</span>
+                                <span>Do these modules require Odoo Enterprise, Planning, or Quality?</span>
                                 <span class="alloy-faq-icon" aria-hidden="true">
                                     <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4">
                                         <line x1="1" y1="5" x2="9" y2="5"/>
@@ -341,7 +339,7 @@
                             <div class="alloy-faq-panel">
                                 <div>
                                     <p class="alloy-faq-a">
-                                        No. Both modules rely strictly on core Manufacturing and Inventory and are tested automatically on fresh Odoo 19 Community databases on every release. They also run cleanly on Odoo 19 Enterprise.
+                                        No. Every module relies strictly on core Manufacturing and Inventory and is tested automatically on fresh Odoo 19 Community databases on every release. They also run cleanly on Odoo 19 Enterprise.
                                     </p>
                                 </div>
                             </div>
@@ -349,7 +347,7 @@
 
                         <div class="alloy-faq-item" data-open="false">
                             <button type="button" class="alloy-faq-q" aria-expanded="false">
-                                <span>Can I install just one module, or run both together?</span>
+                                <span>Can I install just one module, or run all three together?</span>
                                 <span class="alloy-faq-icon" aria-hidden="true">
                                     <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4">
                                         <line x1="1" y1="5" x2="9" y2="5"/>
@@ -360,26 +358,7 @@
                             <div class="alloy-faq-panel">
                                 <div>
                                     <p class="alloy-faq-a">
-                                        Both. Each module is completely standalone with zero dependency on the other, and both are verified together in our automated Odoo 19 test suite so their fields, menus, and Manufacturing Order cards sit cleanly side by side.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="alloy-faq-item" data-open="false">
-                            <button type="button" class="alloy-faq-q" aria-expanded="false">
-                                <span>Do they support strict BoMs, Work Orders, decimal units, and Lot or Serial tracking?</span>
-                                <span class="alloy-faq-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4">
-                                        <line x1="1" y1="5" x2="9" y2="5"/>
-                                        <line class="vbar" x1="5" y1="1" x2="5" y2="9"/>
-                                    </svg>
-                                </span>
-                            </button>
-                            <div class="alloy-faq-panel">
-                                <div>
-                                    <p class="alloy-faq-a">
-                                        Yes. Proportional BoM consumption, multi-operation Work Orders, fractional units such as kilograms and metres, Lot/Serial guards, and native Odoo Scrap Order validation are all covered by automated tests.
+                                        Both. Each module is completely standalone with zero dependency on the others, and all three are verified together in our automated Odoo 19 Docker test suite so their menus, fields, and screens sit cleanly side by side.
                                     </p>
                                 </div>
                             </div>
@@ -448,10 +427,10 @@
                     </div>
 
                     <ul class="alloy-footer-links">
+                        <li><a href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_sequence_board">Daily Sequence Board</a></li>
                         <li><a href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_defect_log">MRP Defect &amp; Rework Log</a></li>
                         <li><a href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_yield">MRP Actual Yield</a></li>
                         <li><a href="#install">Installation</a></li>
-                        <li><a href="#pricing">Pricing and license</a></li>
                         <li><a href="mailto:support@a.picoblanco.com">support@a.picoblanco.com</a></li>
                     </ul>
 
