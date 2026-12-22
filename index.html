@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Alloy | MRP Actual Yield for Odoo 19</title>
+    <meta name="description" content="Touch-friendly shopfloor yield reconciliation, one-tap short-run close or backorder split, and permanent variance reporting for Odoo 19 Community and Enterprise."/>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%231C2326'/%3E%3Ccircle cx='12' cy='12' r='7.5' stroke='%23F4F2EC' stroke-width='1.8'/%3E%3Cpath d='M12 12l4-3.2' stroke='%23B88352' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+    <!-- Mobile Top Bar -->
+    <header class="alloy-mobile-bar">
+        <a href="#overview" class="alloy-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 12l5-4"/>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+            <span>alloy</span>
+        </a>
+        <details class="alloy-mobile-menu">
+            <summary aria-label="Menu">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2.5 5h11M2.5 11h11"/>
+                </svg>
+            </summary>
+            <nav class="alloy-mobile-drawer">
+                <a href="#overview">Overview</a>
+                <a href="#product">Product</a>
+                <a href="#compare">Compare</a>
+                <a href="#install">Install</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </details>
+    </header>
+
+    <div class="alloy-frame">
+        <!-- Desktop Left Rail -->
+        <aside class="alloy-sidebar">
+            <a href="#overview" class="alloy-brand">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 12l5-4"/>
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                </svg>
+                <span>alloy</span>
+            </a>
+
+            <nav aria-label="Primary">
+                <ul class="alloy-nav">
+                    <li><a href="#overview" class="is-active">Overview</a></li>
+                    <li><a href="#product">Product</a></li>
+                    <li><a href="#compare">Compare</a></li>
+                    <li><a href="#install">Install</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Canvas -->
+        <main class="alloy-main">
+            <!-- Hero -->
+            <section id="overview" class="alloy-hero">
+                <h1 class="alloy-display">Record true shopfloor yield without losing the plan</h1>
+
+                <div class="alloy-hero-split">
+                    <div class="alloy-hero-cta">
+                        <a href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_yield" class="alloy-pill">
+                            <span>Get MRP Actual Yield</span>
+                            <span class="alloy-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="#product" class="alloy-ghost-link">
+                            <span>See Odoo 19 screens</span>
+                            <span aria-hidden="true">&darr;</span>
+                        </a>
+                    </div>
+
+                    <ol class="alloy-steps">
+                        <li class="alloy-step">
+                            <span class="alloy-circle">1</span>
+                            <div>
+                                <p class="alloy-step-title">Log actual output</p>
+                                <p class="alloy-step-desc">Touch-ready terminal and inline Manufacturing Order card for Odoo 19 Community and Enterprise.</p>
+                            </div>
+                        </li>
+                        <li class="alloy-step">
+                            <span class="alloy-circle">2</span>
+                            <div>
+                                <p class="alloy-step-title">Reconcile short runs in one tap</p>
+                                <p class="alloy-step-desc">Pick a configurable shortage reason and either close short or split a clean backorder.</p>
+                            </div>
+                        </li>
+                        <li class="alloy-step">
+                            <span class="alloy-circle">3</span>
+                            <div>
+                                <p class="alloy-step-title">Keep every variance on record</p>
+                                <p class="alloy-step-desc">Preserve original planned quantity, yield percentage, chatter audit notes, and Pivot or Graph reports.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Product Showcase -->
+            <section id="product" class="alloy-section">
+                <div class="alloy-section-head">
+                    <h2 class="alloy-heading" style="margin: 0;">Built for the floor, audited for management</h2>
+                </div>
+
+                <div class="alloy-tabs" role="tablist" aria-label="Module screens">
+                    <button type="button" class="alloy-tab" role="tab" aria-selected="true" data-view="terminal">Yield Terminal</button>
+                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="card">MO Form Card</button>
+                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="recent">Recent Completions</button>
+                    <button type="button" class="alloy-tab" role="tab" aria-selected="false" data-view="report">Variance Report</button>
+                </div>
+
+                <div class="alloy-stage">
+                    <div class="alloy-stage-frame">
+                        <img
+                            id="alloy-stage-img"
+                            src="assets/screenshot_console.png"
+                            alt="Shop Floor Yield terminal in Odoo 19 showing shift totals and short-run reconciliation"
+                        />
+                    </div>
+                </div>
+
+                <div class="alloy-stage-caption">
+                    <h3 id="alloy-stage-title">Shop Floor Yield Terminal</h3>
+                    <p id="alloy-stage-desc">
+                        Live shift totals, dynamic Work Center filters read directly from your database, large touch steppers, percentage presets, Start Run, Generate Lot, and single-tap Close Short or Split Backorder.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Comparison -->
+            <section id="compare" class="alloy-section">
+                <div class="alloy-section-head">
+                    <h2 class="alloy-heading" style="margin: 0;">From popup friction to clean reconciliation</h2>
+                </div>
+
+                <div class="alloy-compare">
+                    <div class="alloy-compare-col alloy-compare-col--before">
+                        <div class="alloy-compare-head">Standard Odoo Manufacturing</div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Short-run close</span>
+                            <span class="alloy-compare-text">Multi-step backorder popups interrupt every partial completion on the floor.</span>
+                        </div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Original plan</span>
+                            <span class="alloy-compare-text">Splitting or adjusting quantities overwrites the planned target and hides true yield.</span>
+                        </div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Root causes</span>
+                            <span class="alloy-compare-text">No structured shortage reasons, mandatory note rules, or reason-level reporting.</span>
+                        </div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Edition lock-in</span>
+                            <span class="alloy-compare-text">Touch-friendly floor execution requires Odoo Enterprise Shop Floor licensing.</span>
+                        </div>
+                    </div>
+
+                    <div class="alloy-compare-col alloy-compare-col--alloy">
+                        <div class="alloy-compare-head">Alloy MRP Actual Yield</div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Short-run close</span>
+                            <span class="alloy-compare-text">One-tap Close Short or Split Backorder with automatic native Odoo backorder creation.</span>
+                        </div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Original plan</span>
+                            <span class="alloy-compare-text">Permanent Planned vs Actual snapshot, variance units, yield percentage, and chatter audit note.</span>
+                        </div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Root causes</span>
+                            <span class="alloy-compare-text">Multi-company configurable reasons with suggested actions, mandatory notes, and Pivot or Graph reporting.</span>
+                        </div>
+                        <div class="alloy-compare-row">
+                            <span class="alloy-compare-label">Edition lock-in</span>
+                            <span class="alloy-compare-text">Runs identically on Odoo 19 Community and Enterprise using only core Manufacturing and Inventory.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Install -->
+            <section id="install" class="alloy-section">
+                <div class="alloy-section-head">
+                    <h2 class="alloy-heading" style="margin: 0;">Install on Odoo 19 in minutes</h2>
+                </div>
+
+                <div class="alloy-setup-grid">
+                    <div class="alloy-choice-list">
+                        <button type="button" class="alloy-choice" aria-pressed="true" data-install="store">
+                            <span>Odoo Apps Store</span>
+                            <span class="alloy-choice-dot" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="alloy-choice" aria-pressed="false" data-install="odoosh">
+                            <span>Odoo.sh</span>
+                            <span class="alloy-choice-dot" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="alloy-choice" aria-pressed="false" data-install="selfhosted">
+                            <span>Self-hosted</span>
+                            <span class="alloy-choice-dot" aria-hidden="true"></span>
+                        </button>
+                    </div>
+
+                    <div class="alloy-install-panel">
+                        <ol id="alloy-install-steps" class="alloy-install-steps">
+                            <li><span class="alloy-circle">1</span><span>Purchase and download MRP Actual Yield from the Odoo Apps Store.</span></li>
+                            <li><span class="alloy-circle">2</span><span>Extract the module folder into your Odoo 19 custom addons directory and restart Odoo.</span></li>
+                            <li><span class="alloy-circle">3</span><span>Open Apps, click Update Apps List, search for MRP Actual Yield, and click Install.</span></li>
+                        </ol>
+                        <p id="alloy-setup-note" class="alloy-setup-note">
+                            Works identically on Odoo 19 Community and Enterprise. Requires only standard Manufacturing and Inventory.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing & Suite -->
+            <section id="pricing" class="alloy-section">
+                <div class="alloy-section-head">
+                    <h2 class="alloy-heading" style="margin: 0;">One-time license, no per-seat fees</h2>
+                </div>
+
+                <div class="alloy-pricing-box">
+                    <div>
+                        <div class="alloy-price-figure">$69</div>
+                        <p class="alloy-price-sub">One-time per Odoo major version, OPL-1</p>
+                        <div style="margin-top: 24px;">
+                            <a href="https://apps.odoo.com/apps/modules/19.0/alloy_mrp_yield" class="alloy-pill">
+                                <span>Purchase on Odoo Apps</span>
+                                <span class="alloy-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <ul class="alloy-spec-list">
+                        <li><span>Supported editions</span><span>Odoo 19 Community and Enterprise</span></li>
+                        <li><span>Dependencies</span><span>Manufacturing and Inventory only</span></li>
+                        <li><span>Tested workflows</span><span>Strict BoMs, Work Orders, decimal units, Lots and Serials</span></li>
+                        <li><span>Translations</span><span>Standard translation template included</span></li>
+                        <li><span>Support</span><span>1-business-day email response, Odoo Apps refund policy</span></li>
+                    </ul>
+                </div>
+
+                <div class="alloy-roadmap" aria-label="Alloy Manufacturing Addons">
+                    <div class="alloy-roadmap-row">
+                        <div>
+                            <div class="alloy-roadmap-name">MRP Actual Yield</div>
+                            <div class="alloy-roadmap-desc">Shopfloor yield terminal, short-run reconciliation, and variance reporting</div>
+                        </div>
+                        <span class="alloy-status-tag alloy-status-tag--live">Available for Odoo 19</span>
+                    </div>
+                    <div class="alloy-roadmap-row">
+                        <div>
+                            <div class="alloy-roadmap-name">Shopfloor Defect Log</div>
+                            <div class="alloy-roadmap-desc">Tactile defect, rework, and scrap logging without Enterprise Quality</div>
+                        </div>
+                        <span class="alloy-status-tag">Coming next</span>
+                    </div>
+                    <div class="alloy-roadmap-row">
+                        <div>
+                            <div class="alloy-roadmap-name">Daily Sequence Board</div>
+                            <div class="alloy-roadmap-desc">Drag-and-drop workcenter scheduling with configurable changeover rules</div>
+                        </div>
+                        <span class="alloy-status-tag">Planned</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq" class="alloy-section">
+                <div class="alloy-faq-grid">
+                    <div>
+                        <h2 class="alloy-heading" style="margin: 0;">Frequently asked questions</h2>
+                        <p class="alloy-faq-intro">
+                            Straight answers on editions, compatibility, and ongoing maintenance.
+                        </p>
+                    </div>
+
+                    <div class="alloy-faq-list">
+                        <div class="alloy-faq-item" data-open="true">
+                            <button type="button" class="alloy-faq-q" aria-expanded="true">
+                                <span>Does this require Odoo Enterprise?</span>
+                                <span class="alloy-faq-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4">
+                                        <line x1="1" y1="5" x2="9" y2="5"/>
+                                        <line class="vbar" x1="5" y1="1" x2="5" y2="9"/>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="alloy-faq-panel">
+                                <div>
+                                    <p class="alloy-faq-a">
+                                        No. It relies only on core Manufacturing and Inventory and is tested automatically on fresh Odoo 19 Community databases on every release. It also runs cleanly on Odoo 19 Enterprise.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alloy-faq-item" data-open="false">
+                            <button type="button" class="alloy-faq-q" aria-expanded="false">
+                                <span>Does it work with strict BoM consumption, Work Orders, and decimal units?</span>
+                                <span class="alloy-faq-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4">
+                                        <line x1="1" y1="5" x2="9" y2="5"/>
+                                        <line class="vbar" x1="5" y1="1" x2="5" y2="9"/>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="alloy-faq-panel">
+                                <div>
+                                    <p class="alloy-faq-a">
+                                        Yes. Component consumption is updated proportionally before closing, multi-operation Work Orders finish and split cleanly, and fractional units such as kilograms, metres, and litres keep full rounding precision.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alloy-faq-item" data-open="false">
+                            <button type="button" class="alloy-faq-q" aria-expanded="false">
+                                <span>Will it conflict with other Manufacturing modules?</span>
+                                <span class="alloy-faq-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4">
+                                        <line x1="1" y1="5" x2="9" y2="5"/>
+                                        <line class="vbar" x1="5" y1="1" x2="5" y2="9"/>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="alloy-faq-panel">
+                                <div>
+                                    <p class="alloy-faq-a">
+                                        No core Manufacturing methods are overridden. All fields and actions are cleanly isolated, and Odoo's standard Produce and Produce All buttons stay untouched.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alloy-faq-item" data-open="false">
+                            <button type="button" class="alloy-faq-q" aria-expanded="false">
+                                <span>How is support handled after purchase?</span>
+                                <span class="alloy-faq-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4">
+                                        <line x1="1" y1="5" x2="9" y2="5"/>
+                                        <line class="vbar" x1="5" y1="1" x2="5" y2="9"/>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="alloy-faq-panel">
+                                <div>
+                                    <p class="alloy-faq-a">
+                                        Email <a href="mailto:support@a.picoblanco.com" style="color: var(--alloy-primary); text-decoration: underline;">support@a.picoblanco.com</a> with your Odoo version and steps to reproduce. Verified issues receive a tested fix within one business day, backed by the standard Odoo Apps Store refund policy.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alloy-faq-item" data-open="false">
+                            <button type="button" class="alloy-faq-q" aria-expanded="false">
+                                <span>Will it be maintained for Odoo 20?</span>
+                                <span class="alloy-faq-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4">
+                                        <line x1="1" y1="5" x2="9" y2="5"/>
+                                        <line class="vbar" x1="5" y1="1" x2="5" y2="9"/>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="alloy-faq-panel">
+                                <div>
+                                    <p class="alloy-faq-a">
+                                        Yes. Version-specific hooks are isolated so each annual Odoo release ships cleanly with preserved yield history and migration scripts.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="alloy-footer">
+                <div class="alloy-footer-top">
+                    <h2 class="alloy-heading" style="margin: 0; max-width: 18ch;">
+                        Focused manufacturing tools for real factory floors
+                    </h2>
+                </div>
+
+                <div class="alloy-footer-bottom">
+                    <div>
+                        <a href="#overview" class="alloy-brand">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 12l5-4"/>
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                            </svg>
+                            <span>alloy</span>
+                        </a>
+                        <div class="alloy-copyright">&copy; 2026 Alloy Manufacturing Addons</div>
+                    </div>
+
+                    <ul class="alloy-footer-links">
+                        <li><a href="#product">MRP Actual Yield</a></li>
+                        <li><a href="#install">Installation</a></li>
+                        <li><a href="#pricing">Pricing and license</a></li>
+                        <li><a href="#faq">Support and FAQ</a></li>
+                        <li><a href="mailto:support@a.picoblanco.com">support@a.picoblanco.com</a></li>
+                    </ul>
+
+                    <div class="alloy-footer-cta">
+                        <a href="mailto:support@a.picoblanco.com?subject=MRP%20Actual%20Yield" class="alloy-pill">
+                            <span>Contact support</span>
+                            <span class="alloy-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
