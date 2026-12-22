@@ -321,6 +321,48 @@ img {
 }
 
 /* Product Showcase */
+.alloy-module-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.alloy-module-btn {
+    text-align: left;
+    padding: 16px 20px;
+    border: 1px solid var(--alloy-divider);
+    background: var(--alloy-card);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.alloy-module-btn:hover {
+    border-color: rgba(244, 242, 236, 0.28);
+}
+
+.alloy-module-btn[aria-selected="true"] {
+    border-color: var(--alloy-accent);
+    background: var(--alloy-panel);
+}
+
+.alloy-module-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--alloy-primary);
+}
+
+.alloy-module-meta {
+    font-size: 12px;
+    color: var(--alloy-secondary);
+}
+
+.alloy-module-btn[aria-selected="true"] .alloy-module-meta {
+    color: var(--alloy-accent);
+}
+
 .alloy-tabs {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -508,13 +550,33 @@ img {
 }
 
 /* Pricing & Suite */
-.alloy-pricing-box {
-    border-top: 1px solid var(--alloy-divider);
-    border-bottom: 1px solid var(--alloy-divider);
-    padding: 32px 0;
+.alloy-pricing-cards {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 16px;
+}
+
+.alloy-pricing-card {
+    border: 1px solid var(--alloy-divider);
+    background: var(--alloy-card);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.alloy-pricing-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.alloy-pricing-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--alloy-primary);
 }
 
 .alloy-price-figure {
@@ -527,7 +589,20 @@ img {
 
 .alloy-price-sub {
     color: var(--alloy-secondary);
+    font-size: 13px;
     margin: 10px 0 0;
+}
+
+.alloy-pricing-desc {
+    color: var(--alloy-secondary);
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 18px 0 24px;
+    flex-grow: 1;
+}
+
+.alloy-pricing-actions {
+    margin-top: auto;
 }
 
 .alloy-spec-list {
@@ -537,6 +612,13 @@ img {
     display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
+}
+
+.alloy-spec-list--wide {
+    margin-top: 28px;
+    padding: 24px 0;
+    border-top: 1px solid var(--alloy-divider);
+    border-bottom: 1px solid var(--alloy-divider);
 }
 
 .alloy-spec-list li {
@@ -843,13 +925,18 @@ img {
         margin-top: var(--alloy-section-space);
     }
 
+    .alloy-module-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
     .alloy-tabs {
         grid-template-columns: repeat(4, 1fr);
     }
 
     .alloy-stage-caption {
         grid-template-columns: 4fr 8fr;
-        align-items: baseline;
+        align-items: start;
     }
 
     .alloy-compare {
@@ -863,10 +950,9 @@ img {
         align-items: start;
     }
 
-    .alloy-pricing-box {
-        grid-template-columns: 5fr 7fr;
-        gap: 48px;
-        align-items: start;
+    .alloy-pricing-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
     }
 
     .alloy-faq-grid {
